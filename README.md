@@ -41,6 +41,10 @@ npx wrangler deploy worker.js --name hot-software-radar
 
 榜单数据来自 GitHub Trending 公开页面，按本周新增 stars 排名；项目描述优先使用内置中文简介，未收录的项目显示原始描述。安全类项目仅作信息展示，请在授权场景下使用。
 
+## 开源许可证
+
+[MIT](LICENSE) © 2026 ginb3989-jpg (Bt)
+
 ---
 
 由 [Muse](https://muse.ai) 协助开发。
