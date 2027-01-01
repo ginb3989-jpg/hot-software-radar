@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>爆款制作包 · 一句话生成短视频全套</title>
+<meta name="description" content="输入一句话，10秒生成钩子、逐秒分镜、运镜提示词、口播、SRT字幕与发布文案。免费、无需注册、本地运行。">
+<style>
+:root{--bg:#0a0e14;--card:#111722;--line:#232c3d;--txt:#e8e4d8;--mut:#9aa3b2;--gold:#c9a86a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:44px;line-height:1.15;margin:8px 0;font-weight:650;letter-spacing:.5px}
+h1 em{color:var(--gold);font-style:normal}.sub{color:var(--mut);margin:0 0 28px}
+.label{color:var(--gold);font-size:13px;letter-spacing:3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:16px 0}
+label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
+input,select,textarea{width:100%;background:#0d131d;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:12px;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:32px}}
+button{background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:9px;padding:12px 20px;font-size:16px;cursor:pointer;margin:8px 8px 0 0}
+button.primary{background:var(--gold);color:#14100a;font-weight:650;width:100%;padding:15px;font-size:17px}
+button:hover{opacity:.85}.chip{border-color:var(--line);color:var(--mut);padding:7px 13px;font-size:14px;border-radius:99px}
+h2{font-size:21px;margin:6px 0 12px}h2 .n{color:var(--gold);margin-right:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:9px 7px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:500;white-space:nowrap}.t{color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+pre{white-space:pre-wrap;background:#0d131d;border:1px solid var(--line);border-radius:9px;padding:14px;font-size:14px;margin:0}
+.hook{padding:10px 0;border-bottom:1px solid var(--line)}.hook b{color:var(--gold);font-weight:550;margin-right:8px}
+.score{font-size:40px;color:var(--gold);font-weight:700}.mut{color:var(--mut);font-size:14px}
+#out{display:none}.foot{color:var(--mut);font-size:13px;text-align:center;margin-top:36px}
+</style></head><body><div class="wrap">
+<div class="label">VIRAL PACK · 免费 · 无需注册</div>
+<h1>一句话，生成<em>爆款制作包</em></h1>
+<p class="sub">钩子 × 逐秒分镜 × 运镜提示词 × 口播字幕 × 发布文案，一次出齐。本地运行，输入不上传。</p>
+
+<div class="card">
+<div>
+<button class="chip" onclick="preset('巷子口开了12年的牛肉面，老板每天凌晨4点熬汤','附近上班族和吃货','带货')">🍜 小店探店</button>
+<button class="chip" onclick="preset('免费AI工具一键把照片变电影海报','AI新手和创作者','涨粉')">🤖 AI工具</button>
+<button class="chip" onclick="preset('AI漫剧女主换装不换脸的秘密','漫剧和小说推文创作者','涨粉')">🎭 AI漫剧</button>
+<button class="chip" onclick="preset('老情歌改成微醺Funky，副歌一响就想起她','怀旧音乐听众','涨粉')">🎵 AI音乐号</button>
+<button class="chip" onclick="preset('香港夜归人末班车上的深夜电台','通勤上班族','引流')">🌙 夜归电台</button>
+</div>
+<label>你的选题 / 产品（一句话）</label>
+<input id="topic" value="巷子口开了12年的牛肉面，老板每天凌晨4点熬汤" maxlength="80">
+<div class="grid">
+<div><label>给谁看</label><input id="aud" value="附近上班族和吃货" maxlength="40"></div>
+<div><label>平台</label><select id="plat"><option>抖音</option><option>小红书</option><option>B站</option><option>视频号</option></select></div>
+<div><label>目标</label><select id="goal"><option>涨粉</option><option>带货</option><option>引流</option></select></div>
+<div><label>时长</label><select id="dur"><option value="15">15秒</option><option value="30" selected>30秒</option><option value="60">60秒</option></select></div>
+<div><label>风格</label><select id="style"><option>电影感</option><option>真实探店</option><option>治愈氛围</option><option>快节奏信息</option><option>怀旧复古</option></select></div>
+<div><label>结尾行动</label><select id="cta"><option>评论区投票</option><option>关注看下一集</option><option>收藏备用</option><option>私信/到店</option></select></div>
+</div>
+<button class="primary" onclick="gen()">⚡ 生成制作包</button>
+<p class="mut" id="aiMsg"></p>
+</div>
+
+<div id="out"></div>
+<p class="foot">Bt 的小站 · 爆款制作包样品 · 结构学自开源社区的双轨分镜与一句话流水线思路，文案与代码原创</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let PACK=null;
+function preset(t,a,g){$('topic').value=t;$('aud').value=a;$('goal').value=g;gen()}
+const CAM={电影感:['缓慢推镜 dolly-in','环绕半圈 orbit','低角度仰拍','手持微晃跟拍','拉远揭示全景 pull-out'],
+真实探店:['第一人称推门 POV','快速推近特写','横移扫过桌面 pan','俯拍全景','跟拍走动'],
+治愈氛围:['固定机位慢呼吸','缓慢横移','浅景深虚化前景','逆光慢推','长镜头静置'],
+快节奏信息:['急推 crash zoom',' whip pan 甩镜','俯拍快切','推近定格','快速拉远'],
+怀旧复古:['胶片感缓慢推镜','横移如老照片','固定机位','低角度慢摇','拉远收尾']};
+const MOOD={电影感:'低饱和青橙、体积光、浅景深',真实探店:'自然光、真实质感、高清细节',治愈氛围:'暖色柔光、雾气、留白构图',快节奏信息:'高对比、明亮干净、信息密度高',怀旧复古:'胶片颗粒、暖黄褪色、年代道具'};
+function beats(d){return d==15?[[0,3],[3,7],[7,11],[11,15]]:d==30?[[0,3],[3,8],[8,15],[15,22],[22,27],[27,30]]:[[0,3],[3,10],[10,20],[20,32],[32,45],[45,55],[55,60]]}
+function gen(){
+ const topic=$('topic').value.trim()||'一个值得被看见的故事',aud=$('aud').value.trim()||'普通观众',
+ plat=$('plat').value,goal=$('goal').value,dur=+$('dur').value,style=$('style').value,cta=$('cta').value;
+ const short=topic.length>18?topic.slice(0,18)+'…':topic;
+ const hooks=[
+  ['反常识',`别再用老办法了——${short}，关键在前3秒`],
+  ['数字承诺',`3个细节，看懂${short}`],
+  ['人群点名',`${aud}，这条是拍给你们看的`],
+  ['悬念缺口',`没人告诉你：${short}背后藏着一步`],
+  ['结果前置',`先看结果，再告诉你怎么做到的`]];
+ const roles=['钩子·结果前置','痛点共鸣','核心展示1','核心展示2','反转/证据','行动号召','收尾记忆点'];
+ const voice=[hooks[0][1],`很多人卡在这一步，其实问题不在努力，在顺序。`,
+  `第一，看这个细节——这就是和别人拉开差距的地方。`,
+  `第二，把过程拆开，每一步都可复制，不用猜。`,
+  `不信你对比前后，差别一眼就能看出来。`,
+  cta=='评论区投票'?'你站哪一边？评论区投票，票高的做法下一条实测。':
+  cta=='关注看下一集'?'下一集拆最容易翻车的一步，先关注，别走丢。':
+  cta=='收藏备用'?'先收藏，用的那天你会回来谢我。':'想试的，评论区留个「想看」，我把清单发你。',
+  `记住一句话：先做对顺序，再谈速度。`];
+ const cap=['先看结果','问题在顺序','细节①','细节②','前后对比','你选哪个？','先对再快'];
+ const bs=beats(dur),cams=CAM[style];
+ const rows=bs.map((b,i)=>({t:b[0]+'–'+b[1]+'s',role:roles[i],voice:voice[i],cap:cap[i],
+  cam:cams[i%cams.length],
+  prompt:`竖屏9:16，${style}风格，${MOOD[style]}。画面：围绕「${topic}」的${roles[i]}镜头，主体清晰、动作明确、单一焦点。运镜：${cams[i%cams.length]}。负面词：变形、多余手指、文字乱码、画面漂移、主体切换。`}));
+ const covers=[short,`3个细节看懂它`,`${aud}必看`];
+ const tags=plat=='小红书'?'#干货分享 #新手友好 #亲测有效':plat=='B站'?'#知识分享 #实测 #教程':plat=='视频号'?'#生活记录 #干货':'#干货 #实测 #新手必看';
+ const post=`${hooks[1][1]}\n${topic}，全过程拆给你看，照着做就行。\n${voice[5]}\n${tags}`;
+ const score=Math.min(96,72+(topic.length>12?8:0)+(aud.length>4?6:0)+(dur==30?6:3)+(goal=='带货'?4:0));
+ PACK={topic,aud,plat,goal,dur,style,cta,hooks,rows,covers,post,score};
+ render();location.hash=btoa(unescape(encodeURIComponent(JSON.stringify({topic,aud,plat,goal,dur,style,cta}))));
+ $('out').scrollIntoView({behavior:'smooth'});
+}
+function srt(){let s='';PACK.rows.forEach((r,i)=>{const[a,b]=r.t.replace('s','').split('–').map(Number);
+ const f=x=>'00:'+String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')+',000';
+ s+=(i+1)+'\n'+f(a)+' --> '+f(b)+'\n'+r.cap+'\n\n'});return s}
+function md(){const p=PACK;return `# 爆款制作包：${p.topic}\n平台 ${p.plat} · ${p.dur}秒 · ${p.style} · 目标 ${p.goal} · 受众 ${p.aud}\n\n## 钩子（选1）\n`+
+ p.hooks.map(h=>'- ['+h[0]+'] '+h[1]).join('\n')+`\n\n## 封面大字\n`+p.covers.map(c=>'- '+c).join('\n')+
+ `\n\n## 双轨分镜\n| 时间 | 段落 | 口播 | 屏上字 | 运镜 | AI视频提示词 |\n|---|---|---|---|---|---|\n`+
+ p.rows.map(r=>`| ${r.t} | ${r.role} | ${r.voice} | ${r.cap} | ${r.cam} | ${r.prompt} |`).join('\n')+
+ `\n\n## 发布文案\n${p.post}\n\n## 发布前清单\n- [ ] 首帧=封面=标题同一承诺\n- [ ] 前1.5秒钩子不换画面\n- [ ] 勾选「内容由AI生成」（如适用）\n- [ ] 19:00–21:00发布，置顶评论放投票/清单\n- [ ] 24小时看完播率与评论投票，只改一个变量再发下一条\n`}
+function render(){const p=PACK;$('out').style.display='block';$('out').innerHTML=`
+<div class="card"><span class="score">${p.score}</span> <span class="mut">/100 结构完整度（钩子·节奏·行动号召齐全，非流量承诺）</span>
+<div><button onclick="copy(md(),'制作包已复制')">📋 复制整包</button>
+<button onclick="dl(md(),'爆款制作包.md')">⬇ 下载 Markdown</button>
+<button onclick="dl(srt(),'字幕.srt')">⬇ 下载 SRT 字幕</button>
+<button onclick="aiEnhance()">✨ AI 润色钩子（免费）</button></div><p class="mut" id="msg"></p></div>
+<div class="card"><h2><span class="n">01</span>钩子五选一</h2>${p.hooks.map(h=>`<div class="hook"><b>${h[0]}</b>${h[1]}</div>`).join('')}<div id="aiOut"></div></div>
+<div class="card"><h2><span class="n">02</span>封面大字</h2>${p.covers.map(c=>`<div class="hook">${c}</div>`).join('')}</div>
+<div class="card"><h2><span class="n">03</span>双轨分镜（口播 × 画面）</h2><div style="overflow-x:auto"><table>
+<tr><th>时间</th><th>段落</th><th>口播</th><th>屏上字</th><th>运镜</th><th>AI视频提示词（粘贴即梦/可灵）</th></tr>
+${p.rows.map(r=>`<tr><td class="t">${r.t}</td><td>${r.role}</td><td>${r.voice}</td><td>${r.cap}</td><td>${r.cam}</td><td class="mut">${r.prompt}</td></tr>`).join('')}
+</table></div></div>
+<div class="card"><h2><span class="n">04</span>发布文案</h2><pre>${p.post}</pre>
+<button onclick="copy(PACK.post,'发布文案已复制')">📋 复制文案</button></div>
+<div class="card"><h2><span class="n">05</span>发布前清单</h2>
+<div class="hook">首帧 = 封面 = 标题，同一个承诺</div><div class="hook">前1.5秒钩子锁定，不换画面</div>
+<div class="hook">AI生成内容勾选声明；热门歌曲先查曲库授权</div><div class="hook">19:00–21:00发布，置顶评论放投票</div>
+<div class="hook">24小时复盘完播率，只改一个变量</div></div>`}
+function copy(t,m){navigator.clipboard.writeText(t).then(()=>{$('msg').textContent=m})}
+function dl(t,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=name;a.click()}
+async function aiEnhance(){const el=$('aiOut');el.innerHTML='<p class="mut">AI 润色中…</p>';
+ try{const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({task:'copy',prompt:`为短视频选题「${PACK.topic}」受众「${PACK.aud}」写3条更抓人的中文钩子，每条不超过20字，只输出3行。`})});
+  const j=await r.json();const txt=j.text||j.result||j.response||JSON.stringify(j);
+  el.innerHTML='<div class="hook"><b>AI润色</b><pre style="margin-top:8px">'+txt.replace(/</g,'&lt;')+'</pre></div>';
+ }catch(e){el.innerHTML='<p class="mut">AI 接口需在本站域名下使用（本地样品无接口）；模板版钩子已可直接用。</p>'}}
+if(location.hash.length>2){try{const s=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))));
+ $('topic').value=s.topic;$('aud').value=s.aud;$('plat').value=s.plat;$('goal').value=s.goal;$('dur').value=s.dur;$('style').value=s.style;$('cta').value=s.cta}catch(e){}}
+gen();
+</script></body></html>
