@@ -45,6 +45,8 @@ npx wrangler deploy worker.js --name hot-software-radar
 
 [MIT](LICENSE) © 2026 ginb3989-jpg (Bt)
 
+MIT 许可证仅适用于本仓库根目录的热门软件雷达 worker.js；Bt 的小站（https://home.ginb3989.workers.dev）其余内容（爆款制作包、AI提示词、实验室、导航、简报、指南、设计与文案）未开源，保留所有权利，仅供在本站在线使用，详见 https://home.ginb3989.workers.dev/terms
+
 ---
 
 由 [Muse](https://muse.ai) 协助开发。
